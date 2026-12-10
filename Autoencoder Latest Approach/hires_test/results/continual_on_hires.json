@@ -1,0 +1,26 @@
+{
+ "protanopia/original": {
+  "psnr": 32.146,
+  "ssim": 0.9205
+ },
+ "protanopia/continual": {
+  "psnr": 33.85,
+  "ssim": 0.9281
+ },
+ "deuteranopia/original": {
+  "psnr": 32.919,
+  "ssim": 0.9221
+ },
+ "deuteranopia/continual": {
+  "psnr": 34.077,
+  "ssim": 0.9276
+ },
+ "tritanopia/original": {
+  "psnr": 29.997,
+  "ssim": 0.8424
+ },
+ "tritanopia/continual": {
+  "psnr": 33.101,
+  "ssim": 0.8914
+ }
+}

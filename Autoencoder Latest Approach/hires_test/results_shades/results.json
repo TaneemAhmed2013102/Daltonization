@@ -1,0 +1,1507 @@
+{
+ "device": "mps",
+ "rows": [
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 32.414,
+   "ssim": 0.9852,
+   "seconds": 0.1191
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 28.748,
+   "ssim": 0.9362,
+   "seconds": 0.0224
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 33.245,
+   "ssim": 0.9269,
+   "seconds": 0.235
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 23.061,
+   "ssim": 0.5531,
+   "seconds": 0.0149
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 32.944,
+   "ssim": 0.9871,
+   "seconds": 0.0356
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 29.408,
+   "ssim": 0.9523,
+   "seconds": 0.021
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 34.405,
+   "ssim": 0.9475,
+   "seconds": 0.2063
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 23.134,
+   "ssim": 0.5683,
+   "seconds": 0.0163
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 23.29,
+   "ssim": 0.7486,
+   "seconds": 0.0343
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 24.707,
+   "ssim": 0.6946,
+   "seconds": 0.021
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 28.854,
+   "ssim": 0.6737,
+   "seconds": 0.2072
+  },
+  {
+   "image": "w106259847",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 22.364,
+   "ssim": 0.3915,
+   "seconds": 0.0161
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 32.3,
+   "ssim": 0.9825,
+   "seconds": 0.0367
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 30.612,
+   "ssim": 0.9355,
+   "seconds": 0.0206
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 35.651,
+   "ssim": 0.9521,
+   "seconds": 0.2351
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 29.253,
+   "ssim": 0.8539,
+   "seconds": 0.0118
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 34.742,
+   "ssim": 0.9845,
+   "seconds": 0.0322
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 31.336,
+   "ssim": 0.9409,
+   "seconds": 0.0199
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 37.004,
+   "ssim": 0.9552,
+   "seconds": 0.1938
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 29.14,
+   "ssim": 0.841,
+   "seconds": 0.0105
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 28.281,
+   "ssim": 0.9569,
+   "seconds": 0.0324
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 27.913,
+   "ssim": 0.8955,
+   "seconds": 0.0197
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 33.491,
+   "ssim": 0.9103,
+   "seconds": 0.2011
+  },
+  {
+   "image": "w123198920",
+   "w": 2400,
+   "h": 1350,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 26.392,
+   "ssim": 0.7861,
+   "seconds": 0.0116
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 30.905,
+   "ssim": 0.9565,
+   "seconds": 0.0371
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 26.672,
+   "ssim": 0.8575,
+   "seconds": 0.0206
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 33.046,
+   "ssim": 0.9198,
+   "seconds": 0.2074
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 25.223,
+   "ssim": 0.7457,
+   "seconds": 0.0146
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 30.185,
+   "ssim": 0.9403,
+   "seconds": 0.0352
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 26.27,
+   "ssim": 0.8518,
+   "seconds": 0.0211
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 33.559,
+   "ssim": 0.9082,
+   "seconds": 0.2088
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 24.219,
+   "ssim": 0.7099,
+   "seconds": 0.0168
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 24.481,
+   "ssim": 0.8123,
+   "seconds": 0.036
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 24.732,
+   "ssim": 0.7253,
+   "seconds": 0.0211
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 29.974,
+   "ssim": 0.7599,
+   "seconds": 0.2056
+  },
+  {
+   "image": "w145409439",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 22.996,
+   "ssim": 0.5829,
+   "seconds": 0.0155
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 26.92,
+   "ssim": 0.8863,
+   "seconds": 0.0354
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 28.469,
+   "ssim": 0.8766,
+   "seconds": 0.0207
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 30.359,
+   "ssim": 0.8588,
+   "seconds": 0.2981
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 24.234,
+   "ssim": 0.6595,
+   "seconds": 0.0206
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 29.809,
+   "ssim": 0.9085,
+   "seconds": 0.0357
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 30.487,
+   "ssim": 0.896,
+   "seconds": 0.0191
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 32.151,
+   "ssim": 0.8778,
+   "seconds": 0.2027
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 24.973,
+   "ssim": 0.6757,
+   "seconds": 0.0146
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 22.04,
+   "ssim": 0.8312,
+   "seconds": 0.034
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 27.672,
+   "ssim": 0.8146,
+   "seconds": 0.0205
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 30.059,
+   "ssim": 0.8427,
+   "seconds": 0.2027
+  },
+  {
+   "image": "w150050575",
+   "w": 2400,
+   "h": 1564,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 24.123,
+   "ssim": 0.6716,
+   "seconds": 0.0146
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 30.948,
+   "ssim": 0.9765,
+   "seconds": 0.0359
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 30.338,
+   "ssim": 0.9333,
+   "seconds": 0.021
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 30.901,
+   "ssim": 0.8671,
+   "seconds": 0.2102
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 26.845,
+   "ssim": 0.7384,
+   "seconds": 0.016
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 30.395,
+   "ssim": 0.8766,
+   "seconds": 0.0365
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 29.826,
+   "ssim": 0.8522,
+   "seconds": 0.0212
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 30.211,
+   "ssim": 0.7993,
+   "seconds": 0.2078
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 26.104,
+   "ssim": 0.6555,
+   "seconds": 0.0159
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 23.432,
+   "ssim": 0.8172,
+   "seconds": 0.0357
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 27.749,
+   "ssim": 0.787,
+   "seconds": 0.021
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 28.961,
+   "ssim": 0.7405,
+   "seconds": 0.204
+  },
+  {
+   "image": "w165973678",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 25.07,
+   "ssim": 0.6106,
+   "seconds": 0.0142
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 35.967,
+   "ssim": 0.9952,
+   "seconds": 0.037
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 31.924,
+   "ssim": 0.9626,
+   "seconds": 0.0203
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 32.502,
+   "ssim": 0.9167,
+   "seconds": 0.2065
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 25.346,
+   "ssim": 0.6924,
+   "seconds": 0.0137
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 36.864,
+   "ssim": 0.9963,
+   "seconds": 0.0362
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 32.796,
+   "ssim": 0.9716,
+   "seconds": 0.0212
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 33.298,
+   "ssim": 0.9322,
+   "seconds": 0.2068
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 25.442,
+   "ssim": 0.6939,
+   "seconds": 0.0159
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 25.581,
+   "ssim": 0.8085,
+   "seconds": 0.0358
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 28.132,
+   "ssim": 0.7464,
+   "seconds": 0.021
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 29.532,
+   "ssim": 0.7098,
+   "seconds": 0.207
+  },
+  {
+   "image": "w16914607",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 24.306,
+   "ssim": 0.499,
+   "seconds": 0.0178
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 31.715,
+   "ssim": 0.971,
+   "seconds": 0.0413
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 28.948,
+   "ssim": 0.9262,
+   "seconds": 0.0218
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 33.512,
+   "ssim": 0.9443,
+   "seconds": 0.2616
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 22.98,
+   "ssim": 0.5947,
+   "seconds": 0.0219
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 33.961,
+   "ssim": 0.9816,
+   "seconds": 0.0391
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 29.908,
+   "ssim": 0.944,
+   "seconds": 0.0202
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 35.179,
+   "ssim": 0.9544,
+   "seconds": 0.2336
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 23.269,
+   "ssim": 0.6047,
+   "seconds": 0.0228
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 25.944,
+   "ssim": 0.9013,
+   "seconds": 0.0374
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 25.726,
+   "ssim": 0.8175,
+   "seconds": 0.0217
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 30.383,
+   "ssim": 0.8234,
+   "seconds": 0.2324
+  },
+  {
+   "image": "w177552477",
+   "w": 2400,
+   "h": 1800,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 22.257,
+   "ssim": 0.5141,
+   "seconds": 0.0309
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 26.819,
+   "ssim": 0.8757,
+   "seconds": 0.0394
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 28.069,
+   "ssim": 0.8184,
+   "seconds": 0.0188
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 30.736,
+   "ssim": 0.8079,
+   "seconds": 0.2345
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 26.584,
+   "ssim": 0.7234,
+   "seconds": 0.0207
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 28.664,
+   "ssim": 0.8816,
+   "seconds": 0.0377
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 28.65,
+   "ssim": 0.8093,
+   "seconds": 0.0213
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 30.887,
+   "ssim": 0.8006,
+   "seconds": 0.2323
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 26.802,
+   "ssim": 0.7026,
+   "seconds": 0.0219
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 23.669,
+   "ssim": 0.8016,
+   "seconds": 0.0391
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 26.641,
+   "ssim": 0.7453,
+   "seconds": 0.021
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 28.918,
+   "ssim": 0.7246,
+   "seconds": 0.2321
+  },
+  {
+   "image": "w22876893",
+   "w": 2400,
+   "h": 1800,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 25.476,
+   "ssim": 0.6331,
+   "seconds": 0.0261
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 29.676,
+   "ssim": 0.9637,
+   "seconds": 0.0367
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 26.688,
+   "ssim": 0.8515,
+   "seconds": 0.0204
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 32.476,
+   "ssim": 0.9321,
+   "seconds": 0.2059
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 22.36,
+   "ssim": 0.5711,
+   "seconds": 0.0158
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 29.656,
+   "ssim": 0.9268,
+   "seconds": 0.0366
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 27.277,
+   "ssim": 0.8576,
+   "seconds": 0.021
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 32.063,
+   "ssim": 0.9019,
+   "seconds": 0.2055
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 22.274,
+   "ssim": 0.5546,
+   "seconds": 0.0175
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 25.424,
+   "ssim": 0.6177,
+   "seconds": 0.0371
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 25.245,
+   "ssim": 0.6214,
+   "seconds": 0.0212
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 28.244,
+   "ssim": 0.6238,
+   "seconds": 0.2042
+  },
+  {
+   "image": "w3140489",
+   "w": 2400,
+   "h": 1596,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 21.82,
+   "ssim": 0.3659,
+   "seconds": 0.0163
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 32.859,
+   "ssim": 0.9795,
+   "seconds": 0.0337
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 28.311,
+   "ssim": 0.8931,
+   "seconds": 0.0206
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 35.571,
+   "ssim": 0.9484,
+   "seconds": 0.2115
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 27.435,
+   "ssim": 0.8146,
+   "seconds": 0.0172
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 31.512,
+   "ssim": 0.9702,
+   "seconds": 0.0335
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 27.536,
+   "ssim": 0.8955,
+   "seconds": 0.0205
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 35.509,
+   "ssim": 0.9506,
+   "seconds": 0.1931
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 26.074,
+   "ssim": 0.7897,
+   "seconds": 0.0115
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 26.139,
+   "ssim": 0.8173,
+   "seconds": 0.0319
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 25.777,
+   "ssim": 0.7319,
+   "seconds": 0.0172
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 30.156,
+   "ssim": 0.7676,
+   "seconds": 0.1788
+  },
+  {
+   "image": "w46011159",
+   "w": 2400,
+   "h": 1346,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 24.547,
+   "ssim": 0.6261,
+   "seconds": 0.0115
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 27.481,
+   "ssim": 0.8722,
+   "seconds": 0.0365
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 27.154,
+   "ssim": 0.8181,
+   "seconds": 0.0212
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 28.569,
+   "ssim": 0.7499,
+   "seconds": 0.2053
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 25.352,
+   "ssim": 0.5507,
+   "seconds": 0.0151
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 30.321,
+   "ssim": 0.907,
+   "seconds": 0.0374
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 29.052,
+   "ssim": 0.8605,
+   "seconds": 0.0186
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 30.495,
+   "ssim": 0.7947,
+   "seconds": 0.2045
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 26.411,
+   "ssim": 0.5768,
+   "seconds": 0.0145
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 23.023,
+   "ssim": 0.8072,
+   "seconds": 0.0365
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 27.09,
+   "ssim": 0.6992,
+   "seconds": 0.0169
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 29.15,
+   "ssim": 0.6433,
+   "seconds": 0.2043
+  },
+  {
+   "image": "w69769953",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 25.788,
+   "ssim": 0.4747,
+   "seconds": 0.0143
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 27.124,
+   "ssim": 0.9355,
+   "seconds": 0.0353
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 26.632,
+   "ssim": 0.8722,
+   "seconds": 0.0204
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 30.827,
+   "ssim": 0.885,
+   "seconds": 0.2045
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 22.779,
+   "ssim": 0.6836,
+   "seconds": 0.0155
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 26.697,
+   "ssim": 0.869,
+   "seconds": 0.0365
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 26.295,
+   "ssim": 0.8239,
+   "seconds": 0.0208
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 31.159,
+   "ssim": 0.8449,
+   "seconds": 0.2042
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 22.275,
+   "ssim": 0.6292,
+   "seconds": 0.016
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 22.432,
+   "ssim": 0.7859,
+   "seconds": 0.0366
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 23.889,
+   "ssim": 0.7307,
+   "seconds": 0.0211
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 29.221,
+   "ssim": 0.7578,
+   "seconds": 0.2044
+  },
+  {
+   "image": "w77712931",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 21.15,
+   "ssim": 0.5536,
+   "seconds": 0.0158
+  }
+ ],
+ "summary": {
+  "protanopia/colorfit": {
+   "psnr": 30.4273,
+   "ssim": 0.9483,
+   "seconds": 0.0437
+  },
+  "protanopia/residual": {
+   "psnr": 28.5471,
+   "ssim": 0.8901,
+   "seconds": 0.0207
+  },
+  "protanopia/full": {
+   "psnr": 32.2829,
+   "ssim": 0.8924,
+   "seconds": 0.2263
+  },
+  "protanopia/lowres": {
+   "psnr": 25.121,
+   "ssim": 0.6818,
+   "seconds": 0.0165
+  },
+  "deuteranopia/colorfit": {
+   "psnr": 31.3125,
+   "ssim": 0.9358,
+   "seconds": 0.036
+  },
+  "deuteranopia/residual": {
+   "psnr": 29.0701,
+   "ssim": 0.888,
+   "seconds": 0.0205
+  },
+  "deuteranopia/full": {
+   "psnr": 32.9933,
+   "ssim": 0.8889,
+   "seconds": 0.2083
+  },
+  "deuteranopia/lowres": {
+   "psnr": 25.0097,
+   "ssim": 0.6668,
+   "seconds": 0.0162
+  },
+  "tritanopia/colorfit": {
+   "psnr": 24.478,
+   "ssim": 0.8088,
+   "seconds": 0.0356
+  },
+  "tritanopia/residual": {
+   "psnr": 26.2727,
+   "ssim": 0.7508,
+   "seconds": 0.0203
+  },
+  "tritanopia/full": {
+   "psnr": 29.7452,
+   "ssim": 0.7481,
+   "seconds": 0.207
+  },
+  "tritanopia/lowres": {
+   "psnr": 23.8574,
+   "ssim": 0.5591,
+   "seconds": 0.0171
+  }
+ }
+}

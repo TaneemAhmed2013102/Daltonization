@@ -1,0 +1,71 @@
+/* Base: design tokens, type, layout and shared controls. */
+/* VOICE work: a research portfolio, precise like a graphics desk, inviting play at every step
+   IDEA a colour-vision test booklet: plates and swatches on white paper, each one something to look through
+   PICTURE live images you can see "through" each deficiency; one colour travelling through the formula; a plate maker
+   COLOUR white paper, near-black ink, autoencoder blue, glasses orange (a CVD-safe pair, always labelled)
+   TYPE Atkinson Hyperlegible Next, a face designed for low-vision readers, for display and text
+   LAYOUT title across the top; slider left, controls right; every section full width; phones stack title, picture, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#141414,#ececea);--mute:light-dark(#5b5b57,#a5a5a0);--rule:light-dark(#e2e1dc,#2c2d2f);--panel:light-dark(#f5f4f0,#1b1c1e);--ae:light-dark(#1d4ed8,#79a3ff);--gl:light-dark(#c2410c,#ff9257);--paper:#f7f4ec}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--ae)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;max-width:19em}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;max-width:24em}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+p{margin:.6em 0;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--rule)}
+.alt{background:var(--panel)}
+.lede{font-size:18px;max-width:64ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+h1 .em{color:var(--ae)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}
+@media(max-width:820px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.cmp{position:relative;aspect-ratio:3/2;background:var(--panel);border-radius:6px;overflow:hidden;touch-action:pan-y;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .right{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--x,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:grid;place-items:center;pointer-events:none;color:#141414;font-weight:800;font-size:15px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp:has(input:focus-visible){outline:3px solid var(--ae);outline-offset:3px}
+.tag{position:absolute;top:10px;padding:4px 10px;border-radius:4px;background:rgba(0,0,0,.66);color:#fff;font-size:14px;font-weight:600;pointer-events:none;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag.l{left:10px}.tag.r{right:10px}
+.vnote{position:absolute;bottom:10px;left:10px;right:10px;padding:6px 10px;border-radius:4px;background:rgba(0,0,0,.66);color:#fff;font-size:14px;pointer-events:none}
+.vnote:empty{display:none}
+.ctl{display:grid;gap:14px;align-content:start}
+.field>span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:3px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;width:max-content;max-width:100%}
+.alt .seg{background:var(--bg)}
+.seg button{font:inherit;font-size:15px;min-height:40px;padding:6px 13px;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--ae);outline-offset:2px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn:disabled{opacity:.5;cursor:wait}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+@media(max-width:480px){.thumbs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:5px;overflow:hidden;cursor:pointer;background:var(--panel);aspect-ratio:1;min-height:36px}
+.thumbs button[aria-pressed=true]{border-color:var(--ae)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs.compact{grid-template-columns:repeat(auto-fill,64px)}
+@media(max-width:480px){.thumbs.compact{grid-template-columns:repeat(auto-fill,52px)}}
+.thumbs .tg{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:4px}.thumbs .tg:first-child{margin-top:0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs b{display:block;font-size:clamp(23px,2.5vw,29px);font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute);display:block;line-height:1.35;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:24px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:18px 0 10px}

@@ -1,0 +1,1507 @@
+{
+ "device": "mps",
+ "rows": [
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 31.391,
+   "ssim": 0.9658,
+   "seconds": 0.2327
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 28.515,
+   "ssim": 0.9266,
+   "seconds": 0.0329
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 33.86,
+   "ssim": 0.96,
+   "seconds": 0.2627
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 22.935,
+   "ssim": 0.7579,
+   "seconds": 0.0367
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 33.12,
+   "ssim": 0.97,
+   "seconds": 0.0382
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 29.477,
+   "ssim": 0.9372,
+   "seconds": 0.0212
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 34.978,
+   "ssim": 0.9598,
+   "seconds": 0.2043
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 22.973,
+   "ssim": 0.7634,
+   "seconds": 0.0121
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 27.379,
+   "ssim": 0.9468,
+   "seconds": 0.0355
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 26.565,
+   "ssim": 0.917,
+   "seconds": 0.0209
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 31.64,
+   "ssim": 0.944,
+   "seconds": 0.2077
+  },
+  {
+   "image": "106",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 21.794,
+   "ssim": 0.7427,
+   "seconds": 0.0195
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 32.979,
+   "ssim": 0.9895,
+   "seconds": 0.0398
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 28.171,
+   "ssim": 0.9102,
+   "seconds": 0.0213
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 33.204,
+   "ssim": 0.9472,
+   "seconds": 0.3854
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 23.91,
+   "ssim": 0.6084,
+   "seconds": 0.0208
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 30.942,
+   "ssim": 0.9587,
+   "seconds": 0.0369
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 28.455,
+   "ssim": 0.9249,
+   "seconds": 0.0194
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 32.127,
+   "ssim": 0.9327,
+   "seconds": 0.211
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 22.355,
+   "ssim": 0.5786,
+   "seconds": 0.0134
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 29.763,
+   "ssim": 0.9605,
+   "seconds": 0.0359
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 28.05,
+   "ssim": 0.9295,
+   "seconds": 0.0182
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 30.654,
+   "ssim": 0.9234,
+   "seconds": 0.2104
+  },
+  {
+   "image": "1080",
+   "w": 2400,
+   "h": 1601,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 21.619,
+   "ssim": 0.5612,
+   "seconds": 0.0208
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 30.329,
+   "ssim": 0.9573,
+   "seconds": 0.0357
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 29.348,
+   "ssim": 0.9015,
+   "seconds": 0.0204
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 33.167,
+   "ssim": 0.9122,
+   "seconds": 0.2344
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 27.412,
+   "ssim": 0.8165,
+   "seconds": 0.0139
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 32.665,
+   "ssim": 0.9596,
+   "seconds": 0.0338
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 30.805,
+   "ssim": 0.9104,
+   "seconds": 0.0219
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 34.645,
+   "ssim": 0.9179,
+   "seconds": 0.2028
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 28.062,
+   "ssim": 0.8212,
+   "seconds": 0.0203
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 24.503,
+   "ssim": 0.8845,
+   "seconds": 0.0367
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 27.397,
+   "ssim": 0.8215,
+   "seconds": 0.0202
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 31.183,
+   "ssim": 0.8345,
+   "seconds": 0.2082
+  },
+  {
+   "image": "292",
+   "w": 2400,
+   "h": 1593,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 25.837,
+   "ssim": 0.7312,
+   "seconds": 0.0196
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 27.078,
+   "ssim": 0.8883,
+   "seconds": 0.0383
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 26.62,
+   "ssim": 0.8569,
+   "seconds": 0.0218
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 29.694,
+   "ssim": 0.8742,
+   "seconds": 0.2309
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 19.587,
+   "ssim": 0.4204,
+   "seconds": 0.0202
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 28.459,
+   "ssim": 0.8908,
+   "seconds": 0.0343
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 27.732,
+   "ssim": 0.8531,
+   "seconds": 0.0195
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 30.149,
+   "ssim": 0.8543,
+   "seconds": 0.2099
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 19.529,
+   "ssim": 0.403,
+   "seconds": 0.015
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 22.221,
+   "ssim": 0.6942,
+   "seconds": 0.0346
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 23.196,
+   "ssim": 0.6984,
+   "seconds": 0.021
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 27.169,
+   "ssim": 0.6946,
+   "seconds": 0.2287
+  },
+  {
+   "image": "34",
+   "w": 2400,
+   "h": 1607,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 19.168,
+   "ssim": 0.3158,
+   "seconds": 0.0204
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 32.661,
+   "ssim": 0.9902,
+   "seconds": 0.0327
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 31.338,
+   "ssim": 0.9679,
+   "seconds": 0.0208
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 34.367,
+   "ssim": 0.9755,
+   "seconds": 0.2422
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 28.22,
+   "ssim": 0.8343,
+   "seconds": 0.0143
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 29.925,
+   "ssim": 0.9402,
+   "seconds": 0.0302
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 31.76,
+   "ssim": 0.9311,
+   "seconds": 0.0207
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 33.765,
+   "ssim": 0.9315,
+   "seconds": 0.1754
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 28.059,
+   "ssim": 0.7965,
+   "seconds": 0.0191
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 27.155,
+   "ssim": 0.9002,
+   "seconds": 0.0305
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 29.186,
+   "ssim": 0.8922,
+   "seconds": 0.0203
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 31.053,
+   "ssim": 0.8961,
+   "seconds": 0.1762
+  },
+  {
+   "image": "429",
+   "w": 2400,
+   "h": 1350,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 26.297,
+   "ssim": 0.752,
+   "seconds": 0.0194
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 26.653,
+   "ssim": 0.9003,
+   "seconds": 0.0341
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 26.852,
+   "ssim": 0.8705,
+   "seconds": 0.021
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 31.499,
+   "ssim": 0.8866,
+   "seconds": 0.2005
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 23.266,
+   "ssim": 0.6621,
+   "seconds": 0.0202
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 28.253,
+   "ssim": 0.9154,
+   "seconds": 0.0338
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 27.875,
+   "ssim": 0.9024,
+   "seconds": 0.0211
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 31.704,
+   "ssim": 0.901,
+   "seconds": 0.2203
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 23.4,
+   "ssim": 0.6688,
+   "seconds": 0.0205
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 22.033,
+   "ssim": 0.8044,
+   "seconds": 0.0338
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 25.567,
+   "ssim": 0.8174,
+   "seconds": 0.0211
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 28.454,
+   "ssim": 0.8152,
+   "seconds": 0.2007
+  },
+  {
+   "image": "503",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 22.424,
+   "ssim": 0.6217,
+   "seconds": 0.0204
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 29.45,
+   "ssim": 0.9545,
+   "seconds": 0.0341
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 27.207,
+   "ssim": 0.9166,
+   "seconds": 0.0211
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 31.186,
+   "ssim": 0.9434,
+   "seconds": 0.2
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 23.725,
+   "ssim": 0.7608,
+   "seconds": 0.0203
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 30.365,
+   "ssim": 0.9667,
+   "seconds": 0.0332
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 28.207,
+   "ssim": 0.9369,
+   "seconds": 0.0213
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 32.069,
+   "ssim": 0.9543,
+   "seconds": 0.2004
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 24.112,
+   "ssim": 0.7707,
+   "seconds": 0.0204
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 28.011,
+   "ssim": 0.8765,
+   "seconds": 0.034
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 26.439,
+   "ssim": 0.838,
+   "seconds": 0.0207
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 30.273,
+   "ssim": 0.8473,
+   "seconds": 0.2007
+  },
+  {
+   "image": "517",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 23.184,
+   "ssim": 0.7085,
+   "seconds": 0.0204
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 28.517,
+   "ssim": 0.9413,
+   "seconds": 0.035
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 26.41,
+   "ssim": 0.8651,
+   "seconds": 0.0213
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 32.562,
+   "ssim": 0.9313,
+   "seconds": 0.2278
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 22.475,
+   "ssim": 0.6313,
+   "seconds": 0.0177
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 28.791,
+   "ssim": 0.9313,
+   "seconds": 0.0337
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 27.612,
+   "ssim": 0.8902,
+   "seconds": 0.0204
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 32.203,
+   "ssim": 0.9235,
+   "seconds": 0.2006
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 22.784,
+   "ssim": 0.6272,
+   "seconds": 0.0183
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 25.913,
+   "ssim": 0.6855,
+   "seconds": 0.0338
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 26.037,
+   "ssim": 0.6612,
+   "seconds": 0.0209
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 28.553,
+   "ssim": 0.6581,
+   "seconds": 0.2003
+  },
+  {
+   "image": "553",
+   "w": 2400,
+   "h": 1594,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 22.37,
+   "ssim": 0.437,
+   "seconds": 0.0202
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 32.966,
+   "ssim": 0.9855,
+   "seconds": 0.0339
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 31.842,
+   "ssim": 0.9642,
+   "seconds": 0.0211
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 33.603,
+   "ssim": 0.9534,
+   "seconds": 0.201
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 31.077,
+   "ssim": 0.9253,
+   "seconds": 0.0202
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 34.483,
+   "ssim": 0.9901,
+   "seconds": 0.0338
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 33.792,
+   "ssim": 0.9765,
+   "seconds": 0.0212
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 36.043,
+   "ssim": 0.9658,
+   "seconds": 0.2007
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 32.697,
+   "ssim": 0.9346,
+   "seconds": 0.0117
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 32.017,
+   "ssim": 0.9816,
+   "seconds": 0.0353
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 29.262,
+   "ssim": 0.9385,
+   "seconds": 0.0217
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 32.92,
+   "ssim": 0.9334,
+   "seconds": 0.2078
+  },
+  {
+   "image": "56",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 28.696,
+   "ssim": 0.8877,
+   "seconds": 0.0137
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 27.838,
+   "ssim": 0.8705,
+   "seconds": 0.035
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 27.534,
+   "ssim": 0.8302,
+   "seconds": 0.021
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 29.786,
+   "ssim": 0.8211,
+   "seconds": 0.207
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 19.316,
+   "ssim": 0.4635,
+   "seconds": 0.0204
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 28.734,
+   "ssim": 0.874,
+   "seconds": 0.0357
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 28.066,
+   "ssim": 0.8426,
+   "seconds": 0.0205
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 30.108,
+   "ssim": 0.8391,
+   "seconds": 0.2018
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 19.401,
+   "ssim": 0.4666,
+   "seconds": 0.0191
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 26.087,
+   "ssim": 0.8613,
+   "seconds": 0.0343
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 26.528,
+   "ssim": 0.8218,
+   "seconds": 0.0212
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 28.614,
+   "ssim": 0.8127,
+   "seconds": 0.2014
+  },
+  {
+   "image": "585",
+   "w": 2400,
+   "h": 1600,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 19.167,
+   "ssim": 0.449,
+   "seconds": 0.0201
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 35.29,
+   "ssim": 0.9905,
+   "seconds": 0.0353
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 32.098,
+   "ssim": 0.9558,
+   "seconds": 0.021
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 35.272,
+   "ssim": 0.9632,
+   "seconds": 0.2261
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 31.135,
+   "ssim": 0.919,
+   "seconds": 0.0204
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 40.142,
+   "ssim": 0.9987,
+   "seconds": 0.0352
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 35.216,
+   "ssim": 0.9735,
+   "seconds": 0.0206
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 39.824,
+   "ssim": 0.9792,
+   "seconds": 0.2009
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 33.323,
+   "ssim": 0.9328,
+   "seconds": 0.018
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 28.654,
+   "ssim": 0.9259,
+   "seconds": 0.0338
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 28.818,
+   "ssim": 0.871,
+   "seconds": 0.0211
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 32.397,
+   "ssim": 0.8897,
+   "seconds": 0.2001
+  },
+  {
+   "image": "696",
+   "w": 2400,
+   "h": 1595,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 28.161,
+   "ssim": 0.8267,
+   "seconds": 0.0199
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "protanopia",
+   "mode": "colorfit",
+   "psnr": 27.948,
+   "ssim": 0.9884,
+   "seconds": 0.0343
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "protanopia",
+   "mode": "residual",
+   "psnr": 24.659,
+   "ssim": 0.8868,
+   "seconds": 0.0203
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "protanopia",
+   "mode": "full",
+   "psnr": 27.547,
+   "ssim": 0.8778,
+   "seconds": 0.2256
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "protanopia",
+   "mode": "lowres",
+   "psnr": 16.76,
+   "ssim": 0.2798,
+   "seconds": 0.0201
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "deuteranopia",
+   "mode": "colorfit",
+   "psnr": 30.577,
+   "ssim": 0.9933,
+   "seconds": 0.0321
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "deuteranopia",
+   "mode": "residual",
+   "psnr": 25.901,
+   "ssim": 0.9314,
+   "seconds": 0.0208
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "deuteranopia",
+   "mode": "full",
+   "psnr": 27.418,
+   "ssim": 0.9064,
+   "seconds": 0.1915
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "deuteranopia",
+   "mode": "lowres",
+   "psnr": 16.608,
+   "ssim": 0.2617,
+   "seconds": 0.02
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "tritanopia",
+   "mode": "colorfit",
+   "psnr": 23.338,
+   "ssim": 0.9067,
+   "seconds": 0.0322
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "tritanopia",
+   "mode": "residual",
+   "psnr": 23.953,
+   "ssim": 0.8876,
+   "seconds": 0.0208
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "tritanopia",
+   "mode": "full",
+   "psnr": 27.048,
+   "ssim": 0.8598,
+   "seconds": 0.1983
+  },
+  {
+   "image": "951",
+   "w": 2400,
+   "h": 1504,
+   "type": "tritanopia",
+   "mode": "lowres",
+   "psnr": 16.209,
+   "ssim": 0.2217,
+   "seconds": 0.0123
+  }
+ ],
+ "summary": {
+  "protanopia/colorfit": {
+   "psnr": 30.2583,
+   "ssim": 0.9518,
+   "seconds": 0.0517
+  },
+  "protanopia/residual": {
+   "psnr": 28.3828,
+   "ssim": 0.9044,
+   "seconds": 0.022
+  },
+  "protanopia/full": {
+   "psnr": 32.1456,
+   "ssim": 0.9205,
+   "seconds": 0.237
+  },
+  "protanopia/lowres": {
+   "psnr": 24.1515,
+   "ssim": 0.6733,
+   "seconds": 0.0204
+  },
+  "deuteranopia/colorfit": {
+   "psnr": 31.3713,
+   "ssim": 0.9491,
+   "seconds": 0.0342
+  },
+  "deuteranopia/residual": {
+   "psnr": 29.5748,
+   "ssim": 0.9175,
+   "seconds": 0.0207
+  },
+  "deuteranopia/full": {
+   "psnr": 32.9194,
+   "ssim": 0.9221,
+   "seconds": 0.2016
+  },
+  "deuteranopia/lowres": {
+   "psnr": 24.4419,
+   "ssim": 0.6688,
+   "seconds": 0.0173
+  },
+  "tritanopia/colorfit": {
+   "psnr": 26.4228,
+   "ssim": 0.869,
+   "seconds": 0.0342
+  },
+  "tritanopia/residual": {
+   "psnr": 26.7498,
+   "ssim": 0.8412,
+   "seconds": 0.0207
+  },
+  "tritanopia/full": {
+   "psnr": 29.9965,
+   "ssim": 0.8424,
+   "seconds": 0.2034
+  },
+  "tritanopia/lowres": {
+   "psnr": 22.9105,
+   "ssim": 0.6046,
+   "seconds": 0.0189
+  }
+ }
+}

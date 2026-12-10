@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daltonization Autoencoder</title>
+<meta name="claude:search" content="A research portfolio for a convolutional autoencoder that daltonizes images for colour-blind viewers. It explains normal and simulated vision and the three dichromacies, walks through the daltonization formula, and lets you build Ishihara-style plates from any digits, letters and colours. The trained network runs in the browser on any image, and its feature maps and learned filters can be explored layer by layer. High-resolution photos are compared with simulated EnChroma and VINO glasses, alongside training curves and a daily retraining loop. It reads like a clean scientific poster full of live controls.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/polish.css">
+<script src="js/ui/table-labels.js"></script>
+</head>
+<body>
+<svg id="filters" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<nav class="top" aria-label="Sections"><div class="wrap">
+  <a class="brand" href="#top"><svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><defs><clipPath id="navEyeClip"><path d="M5 32C15 15 49 15 59 32C49 49 15 49 5 32Z"/></clipPath></defs><path d="M5 32C15 15 49 15 59 32C49 49 15 49 5 32Z" fill="#f6f3ec" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><g clip-path="url(#navEyeClip)"><path d="M32 32L32.00 18.50A13.5 13.5 0 0 1 41.55 22.45Z" fill="#E69F00"/><path d="M32 32L41.55 22.45A13.5 13.5 0 0 1 45.50 32.00Z" fill="#F0E442"/><path d="M32 32L45.50 32.00A13.5 13.5 0 0 1 41.55 41.55Z" fill="#009E73"/><path d="M32 32L41.55 41.55A13.5 13.5 0 0 1 32.00 45.50Z" fill="#56B4E9"/><path d="M32 32L32.00 45.50A13.5 13.5 0 0 1 22.45 41.55Z" fill="#0072B2"/><path d="M32 32L22.45 41.55A13.5 13.5 0 0 1 18.50 32.00Z" fill="#CC79A7"/><path d="M32 32L18.50 32.00A13.5 13.5 0 0 1 22.45 22.45Z" fill="#D55E00"/><path d="M32 32L22.45 22.45A13.5 13.5 0 0 1 32.00 18.50Z" fill="#F5A340"/><circle cx="32" cy="32" r="13.5" fill="none" stroke="#0a0f1c" stroke-opacity=".35" stroke-width="1.2"/></g><circle cx="32" cy="32" r="5.6" fill="#0a0f1c"/><circle cx="35.2" cy="28.6" r="2.1" fill="#fff"/></svg><span>Daltonization <em>Autoencoder</em></span></a>
+  <button class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navLinks">Sections <b id="navCur"></b></button>
+  <div class="links" id="navLinks">
+    <span class="navind" id="navInd" aria-hidden="true"></span>
+    <a href="#basics">Vision basics</a><a href="#how">How it works</a><a href="#plates">Ishihara lab</a><a href="#try">Try it</a><a href="#hires">High-res</a><a href="#shades">Hard cases</a><a href="#glasses">Vs glasses</a><a href="#network">Inside the network</a><a href="#training">Training</a><a href="#daily">Daily training</a><a href="#notes">Notes</a><a href="#code">Code</a>
+  </div>
+  <div class="navtools">
+    <a class="pdfbtn" href="https://github.com/TaneemAhmed2013102/Daltonization/blob/main/Research_Documentation.pdf" target="_blank" rel="noopener" title="Open the research report (PDF, 13 MB) on GitHub, where it can be downloaded"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Report PDF</span></a>
+    <button class="themebtn" id="themeBtn" aria-label="Colour theme: auto"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span id="themeLbl">Auto</span></button>
+  </div>
+</div><div class="navprog" id="navProg"></div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <p class="eyebrow hero-eb"><span class="dot"></span>Research portfolio · colour vision · deep learning</p>
+  <h1><span class="em">Daltonization</span>, learned: an autoencoder that recolours any image for colour-blind viewers</h1>
+  <p class="lede">To one man in twelve, a ripe tomato and its leaves can be nearly the same colour. Daltonization finds the colour information a colour-blind viewer cannot see and moves it into colours they can. This project trains a convolutional neural network to perform that transformation. It daltonizes 2400-pixel photos in 0.2 seconds on a laptop GPU, runs in your browser, and keeps learning from new images every day.</p>
+  <div class="herocta"><a class="btn" href="https://github.com/TaneemAhmed2013102/Daltonization/blob/main/Research_Documentation.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Research report (PDF)</a><a class="btn ghost" href="https://github.com/TaneemAhmed2013102/Daltonization" target="_blank" rel="noopener">View the code on GitHub</a><a class="btn ghost" href="#contact">Contact me</a></div>
+
+  <div class="herogrid">
+    <div>
+      <div class="cmp" id="heroCmp"></div>
+      <p class="small mute" style="margin-top:8px" id="heroCap">Drag across the image to compare.</p>
+      <div class="callout" id="viewNote"></div>
+    </div>
+    <div class="ctl">
+      <div class="field"><span>Colour vision deficiency</span><div class="seg" data-ctl="type"></div></div>
+      <div class="field"><span>Right side of the slider</span><div class="seg" id="methodSeg">
+        <button data-m="ae">Autoencoder</button><button data-m="dal">Daltonize formula</button><button data-m="enchroma">EnChroma glasses</button><button data-m="vino">VINO glasses</button></div></div>
+      <div class="field"><span>Look at both sides as</span><div class="seg" id="viewSeg">
+        <button data-v="normal">Normal vision</button><button data-v="sim" class="simName">Simulated</button></div></div>
+      <div class="field"><span>Photo (24 high-resolution photographs, 2400 px wide)</span><div class="thumbs" id="thumbsHi"></div></div>
+      <div class="figs">
+        <div><b>32.9&nbsp;dB</b><span>PSNR to the formula on 2400-px photos, deuteranopia</span></div>
+        <div><b>0.2&nbsp;s</b><span>per 2400-px photo on an Apple M5 laptop GPU</span></div>
+        <div><b>5.05&nbsp;M</b><span>learned weights in each network, one per deficiency</span></div>
+        <div><b>+1.2–3.1&nbsp;dB</b><span>after two rounds of daily training</span></div>
+      </div>
+      <a class="btn ghost" href="#try" style="text-decoration:none;text-align:center">Run the model on your own image</a>
+    </div>
+  </div>
+</div></header>
+
+<!-- ======================================================== VISION BASICS -->
+<section class="band" id="basics"><div class="wrap">
+  <p class="eyebrow"><span>01</span>Vision basics</p>
+  <h2>Normal vision, simulated vision and dichromats: what the words on this page mean</h2>
+  <div class="two basics-top">
+    <div class="basics-text">
+      <p>Every comparison on this page can be viewed two ways. <b>Normal vision</b> shows the picture exactly as stored in the file, which is what a person with typical colour vision sees. <b>Simulated</b> shows our best estimate of how the same picture looks to a person with a given colour vision deficiency.</p>
+      <p>A simulation cannot show anyone's private experience. It shows which colours <i>collapse into the same colour</i> for that viewer, and that is the information daltonization tries to give back. Daltonization and the glasses change the picture; the simulation then shows how the changed picture reaches the viewer.</p>
+    </div>
+    <div class="basics-graph">
+      <div class="field"><span>Show the eye's three cone types for</span><div class="seg" id="coneSeg"><button data-c="n">Normal vision</button><button data-c="p">Protanopia</button><button data-c="d">Deuteranopia</button><button data-c="t">Tritanopia</button></div></div>
+      <div class="fig" id="coneFig" style="min-height:270px;margin-top:10px" role="img" aria-label="Sensitivity of the L, M and S cones across the visible spectrum"><svg></svg></div>
+      <p class="small mute" id="coneNote"></p>
+    </div>
+  </div>
+  <dl class="defs defs-wide" id="defs"></dl>
+</div></section>
+
+<!-- ======================================================== HOW DALTONIZATION WORKS -->
+<section class="band alt" id="how"><div class="wrap">
+  <p class="eyebrow"><span>02</span>How it works</p>
+  <h2>Daltonization moves the colours a viewer cannot see into colours they can</h2>
+  <div class="two" style="margin-top:14px">
+    <div>
+      <p>We see colour with three kinds of cone: long (L, reddish), medium (M, greenish) and short (S, bluish) wavelength. In <b>protanopia</b> the L cones are missing, in <b>deuteranopia</b> the M cones, in <b>tritanopia</b> the S cones. Red–green deficiencies affect about 8% of men and 0.5% of women of Northern European ancestry; tritan defects are much rarer.</p>
+      <p>A dichromat's brain receives two cone signals instead of three. Every pair of colours that differs only in the missing signal looks identical to them, and the information carried by that difference is lost.</p>
+    </div>
+    <div>
+      <p><b>Daltonization</b> fixes this in three moves, all in <code>daltonize/daltonize.py</code>. It <b>simulates</b> what the viewer sees and <b>subtracts</b> that from the original, which leaves exactly the lost information. It then <b>adds that error back</b> into channels the viewer can still perceive. Red–green differences become differences in blue and brightness.</p>
+      <p>Pick any colour below and follow it through each step. Then try the confusion pair, which shows the whole idea in one number.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="field"><span>Deficiency</span><div class="seg" data-ctl="type"></div></div>
+    <div class="field"><span>Colour to follow</span><div class="presets" id="presets"></div></div>
+  </div>
+  <div class="pipe" id="pipe"></div>
+
+  <h3 style="margin-top:40px">The confusion pair: two colours that look the same, until they are daltonized</h3>
+  <p class="small mute">Colour B is built from colour A by moving it only along the missing cone's direction, so a dichromat cannot tell them apart. The numbers are the perceptual difference between A and B (OKLab ΔE×100, above about 2 is noticeable).</p>
+  <div class="toolbar" style="margin-top:6px">
+    <div class="colors"><label>Colour A<input type="color" id="pairA" value="#b4643c"></label><label>Colour B<input type="color" id="pairB" value="#5f8c3c"></label></div>
+    <button class="btn ghost" id="mkPair">Make B a confusion partner of A</button>
+    <button class="btn ghost" id="bestPair">Most striking pair for this deficiency</button>
+  </div>
+  <p class="small" id="pairNote" aria-live="polite" style="min-height:1.4em;margin:6px 0 0"></p>
+  <div class="pair" id="pair"></div>
+
+  <h3 style="margin-top:40px">Every pixel of a photo, mapped by colour: a dichromat’s colours collapse onto one line</h3>
+  <p class="small mute">Pick a photo. The top row shows the original and both daltonized versions as a person with typical colour vision sees them. The bottom row shows the same three images as the colour-blind viewer sees them. Under each image every pixel is one dot, placed by its hue (green ↔ red across, blue ↔ yellow up) and drawn in the colour that viewer perceives. The top row shows how far daltonization moves the colours. The bottom row shows how much of that movement survives for the viewer. Spread is the standard deviation of those hue coordinates. On the 12 test photos the formula barely changes the spread, and for deuteranopia it often shrinks it. Its gain is that colours which landed on the same point, like the pair above, are pulled apart. That is why the glasses comparison below scores several metrics, not one.</p>
+  <div class="field" style="margin-top:12px"><span>Photo</span><div class="thumbs compact" id="thumbsSc"></div></div>
+  <div class="zoombar" role="group" aria-label="Zoom the pixel plots">
+    <span class="small mute">Zoom</span>
+    <button class="btn ghost" id="zOut" aria-label="Zoom out">−</button>
+    <input type="range" id="zoom" min="0" max="1" step="0.001" value="0" aria-label="Zoom level">
+    <button class="btn ghost" id="zIn" aria-label="Zoom in">+</button>
+    <output id="zVal">1×</output>
+    <button class="btn ghost" id="zFit">Fit to the pixels</button>
+    <button class="btn ghost" id="zFull">Whole hue range</button>
+    <button class="tgl" id="zBig" role="switch" aria-checked="false"><span class="trk" aria-hidden="true"><span class="knb"></span></span>Larger plots</button>
+    <span class="small mute">Drag a plot to move around, double-click to zoom in there, pinch or Ctrl/⌘ + scroll to zoom. Every plot is centred on its own pixels at the same scale, so their spreads stay comparable. “Whole hue range” centres them all on grey again.</span>
+  </div>
+  <div class="scat" id="scat"></div>
+
+  <div class="two" style="margin-top:40px">
+    <div>
+      <h3>The formula, step by step</h3>
+      <p><b>1. Linearise.</b> sRGB values are gamma-encoded. They are decoded with the 2.4 exponent so light adds up linearly.</p>
+      <p><b>2. Cone space.</b> Multiply by RGB→LMS, which is the CIECAM02 XYZ→LMS matrix times the sRGB→XYZ matrix (<code>doc/Compute Transform Matrices.ipynb</code>).</p>
+      <p><b>3. Simulate.</b> The missing cone is rebuilt from the other two, with coefficients chosen so that white and blue (protan, deutan), or white and red (tritan), look the same to the dichromat as to everyone else. This anchor assumption comes from Viénot, Brettel &amp; Mollon (1999). The rows used are <span id="cbRow"></span>.</p>
+      <p><b>4. Error.</b> Convert back to RGB, clip, and subtract from the original: <i>e</i> = rgb − sim.</p>
+      <p><b>5. Shift and add.</b> Multiply the error by the error-modification matrix of Fidaner, Lin &amp; Ozguven (2005). The red error is added to green and blue at 70%, then everything is clipped and re-encoded.</p>
+      <p><b>Where it falls short.</b> For tritanopia the lost information is mostly blue, and the matrix routes it back into blue, which tritanopes cannot see. Try it in the plate lab below: the number hardly returns. A learned model is not tied to one fixed matrix, which is the long-term reason for this project.</p>
+    </div>
+    <div>
+      <h3>The matrices, for the selected deficiency</h3>
+      <div class="matrow"><div><span class="small mute">RGB → LMS</span><table class="mat" id="mR"></table></div><div><span class="small mute">Simulation in LMS</span><table class="mat" id="mCB"></table></div></div>
+      <div class="matrow"><div><span class="small mute">Error modification</span><table class="mat" id="mE"></table></div><div><span class="small mute">Whole daltonization, one matrix in linear RGB</span><table class="mat" id="mD"></table></div></div>
+<pre><code>def daltonize(rgb, color_deficit='d'):
+    sim_rgb = simulate(rgb, color_deficit)
+    err2mod = np.array([[0, 0, 0], [0.7, 1, 0], [0.7, 0, 1]])
+    err = transform_colorspace(rgb - sim_rgb, err2mod)
+    dtpn = err + rgb
+    return np.clip(dtpn, 0, 1)</code></pre>
+      <p class="small mute">From <code>daltonize/daltonize.py</code>, adapted from Jörg Dietrich's implementation, which builds on Oliver Siemoneit's code. This page runs the same arithmetic live in your browser.</p>
+    </div>
+  </div>
+
+  <div class="math" id="math">
+    <h3>The formula as mathematics</h3>
+    <p>Everything the formula does is linear algebra on three numbers per pixel. Written out, it explains why a dichromat confuses exactly the colours they do, why the error always points the same way, and why the fix works for red–green but hardly at all for tritanopia. The numbers in this section follow the deficiency selected above.</p>
+    <ol>
+      <li><b>Linear light.</b> A stored sRGB value <var>c′</var> ∈ [0, 1] is gamma-encoded. Each channel is decoded first:
+        <span class="eq"><var>c</var> = <var>c′</var> / 12.92 &nbsp;if <var>c′</var> ≤ 0.04045, &nbsp;&nbsp;otherwise &nbsp;<var>c</var> = ((<var>c′</var> + 0.055) / 1.055)<sup>2.4</sup></span>
+        In linear light, mixing colours is adding vectors, so every later step can be a matrix.</li>
+      <li><b>Cone signals.</b> The three cone responses are <span class="eq"><b>q</b> = (<var>L</var>, <var>M</var>, <var>S</var>)<sup>T</sup> = <b>M</b> <b>c</b>,</span> where <b>M</b> is the RGB → LMS matrix shown above.</li>
+      <li><b>The missing cone, rebuilt.</b> A dichromat lacks one cone type. The model replaces the missing signal with a mix of the two that remain, for <span id="mxName">protanopia</span> <span class="eq" id="mxHat"></span>
+        The two weights are fixed by requiring two anchor colours to look unchanged to the dichromat: white and sRGB blue for protanopia and deuteranopia, white and sRGB red for tritanopia. That gives two equations in two unknowns:
+        <span class="eq" id="mxAnchor"></span>
+        Replacing one row of the identity matrix with these weights gives the simulation matrix <b>S</b><sub><var>k</var></sub> (shown above).</li>
+      <li><b>Simulation is a projection.</b> Back in RGB, the colour the viewer perceives is
+        <span class="eq"><b>c</b><sub>sim</sub> = <b>P</b><sub><var>k</var></sub> <b>c</b>, &nbsp;&nbsp;<b>P</b><sub><var>k</var></sub> = <b>M</b><sup>−1</sup> <b>S</b><sub><var>k</var></sub> <b>M</b>.</span>
+        Because the rebuilt row only reads cones that are left untouched, <b>S</b><sub><var>k</var></sub><sup>2</sup> = <b>S</b><sub><var>k</var></sub>, and so <b>P</b><sub><var>k</var></sub><sup>2</sup> = <b>P</b><sub><var>k</var></sub>: simulating twice changes nothing. <b>P</b><sub><var>k</var></sub> has rank 2. It flattens all colours onto a plane, which is why the scatter plots above collapse onto a line. The one direction it erases is
+        <span class="eq"><b>v</b><sub><var>k</var></sub> = <b>M</b><sup>−1</sup> <b>e</b><sub>missing</sub> = <span id="mxV"></span>, &nbsp;&nbsp;<b>P</b><sub><var>k</var></sub> <b>v</b><sub><var>k</var></sub> = <b>0</b>,</span>
+        the RGB colour that stimulates only the missing cone. For any <var>t</var>, <b>P</b><sub><var>k</var></sub>(<b>c</b> + <var>t</var> <b>v</b><sub><var>k</var></sub>) = <b>P</b><sub><var>k</var></sub> <b>c</b>. Every such pair is a confusion pair, and this is exactly how the “Make B a confusion partner of A” button builds colour B.</li>
+      <li><b>The error is always the same colour.</b> What the viewer loses is
+        <span class="eq"><b>e</b> = <b>c</b> − <b>P</b><sub><var>k</var></sub> <b>c</b> = (<b>I</b> − <b>P</b><sub><var>k</var></sub>) <b>c</b> = <var>λ</var>(<b>c</b>) · <b>v</b><sub><var>k</var></sub>, &nbsp;&nbsp;<span id="mxLam"></span></span>
+        <b>I</b> − <b>P</b><sub><var>k</var></sub> is the complementary projection, onto the line through <b>v</b><sub><var>k</var></sub>. So the error never changes direction. Only its size changes, and that size <var>λ</var> is precisely the cone signal the viewer cannot get: the real response minus the rebuilt one. The bars in card 5 above always keep the same shape for this reason. Only their length changes.</li>
+      <li><b>Shift and add.</b> The error is passed through the error-modification matrix <b>E</b> and added back:
+        <span class="eq"><b>c</b><sub>dal</sub> = <b>c</b> + <b>E</b> <b>e</b> = <b>c</b> + <var>λ</var>(<b>c</b>) · <b>u</b><sub><var>k</var></sub>, &nbsp;&nbsp;<b>u</b><sub><var>k</var></sub> = <b>E</b> <b>v</b><sub><var>k</var></sub> = <span id="mxU"></span>.</span>
+        Daltonization therefore adds a fixed colour <b>u</b><sub><var>k</var></sub>, scaled by how much signal was lost. As one matrix, before clipping, <b>c</b><sub>dal</sub> = <b>D</b><sub><var>k</var></sub> <b>c</b> with <b>D</b><sub><var>k</var></sub> = <b>I</b> + <b>E</b>(<b>I</b> − <b>P</b><sub><var>k</var></sub>), the last matrix shown above.</li>
+      <li><b>Why it works, and when it does not.</b> The viewer sees the daltonized colour as
+        <span class="eq"><b>P</b><sub><var>k</var></sub> <b>c</b><sub>dal</sub> = <b>P</b><sub><var>k</var></sub> <b>c</b> + <var>λ</var>(<b>c</b>) · <b>g</b><sub><var>k</var></sub>, &nbsp;&nbsp;<b>g</b><sub><var>k</var></sub> = <b>P</b><sub><var>k</var></sub> <b>E</b> <b>v</b><sub><var>k</var></sub> = <span id="mxG"></span>.</span>
+        Take a confusion pair <b>c</b> and <b>c</b> + <var>t</var> <b>v</b><sub><var>k</var></sub>. Since <var>λ</var>(<b>v</b><sub><var>k</var></sub>) = 1, their lost signals differ by exactly <var>t</var>. Before daltonization the viewer sees no difference. Afterwards the two colours differ by <var>t</var> · <b>g</b><sub><var>k</var></sub>. The fix is only as good as the visible gain <b>g</b><sub><var>k</var></sub>:
+        <span class="eq" id="mxRatio"></span>
+        For tritanopia, <b>E</b> keeps the blue error in blue, so <b>u</b><sub><var>k</var></sub> points almost along <b>v</b><sub><var>k</var></sub> itself, the one direction the viewer cannot see, and <b>g</b><sub><var>k</var></sub> nearly vanishes. That is the formula's limit in one line, and the reason a learned model, which can choose any shift for any colour, is worth training.</li>
+      <li><b>Clipping.</b> Finally <b>c</b><sub>dal</sub> is clipped to [0, 1]<sup>3</sup> and re-encoded. Clipping is the one non-linear step. When <b>c</b> + <var>λ</var> <b>u</b><sub><var>k</var></sub> leaves the screen gamut, part of the gain is cut off, so vivid colours gain less than the equations promise.</li>
+      <li><b>Measuring the result.</b> All differences on this page are distances in OKLab, a space built so equal distances look roughly equally different: <span class="eq">Δ<var>E</var> = 100 · ‖OKLab(<b>c</b><sub>1</sub>) − OKLab(<b>c</b><sub>2</sub>)‖<sub>2</sub>.</span></li>
+    </ol>
+    <div class="live">
+      <h4>Worked example: the “Colour to follow” above</h4>
+      <div id="mxWork" class="small"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ======================================================== ISHIHARA LAB -->
+<section class="band" id="plates"><div class="wrap">
+  <p class="eyebrow"><span>03</span>Ishihara lab</p>
+  <h2>Make your own Ishihara-style plate, then see it six ways</h2>
+  <p class="lab-lede">Type a number, pick a deficiency and a colour scheme. The top row shows the plate, the daltonize formula’s version and the autoencoder’s version as normal vision sees them; the bottom row shows the same three as the colour-blind viewer sees them. ΔE under each plate is the difference between number and background. Or <a href="#qtest">take the quick colour vision check</a>.</p>
+  <div class="labbar">
+    <div class="field"><span>Text</span><input type="text" id="plateText" value="74" maxlength="4" autocomplete="off" spellcheck="false" aria-label="Plate text"></div>
+    <div class="field"><span>Quick picks</span><div class="chips" id="plateChips"></div></div>
+    <div class="field"><span>&nbsp;</span><button class="btn" id="randPlate">Random plate</button></div>
+    <div class="field"><span>Deficiency</span><div class="seg" data-ctl="type"></div></div>
+  </div>
+  <div class="guess" id="guessRow" hidden>
+    <label for="guessIn"><b>What number do you see on the first plate?</b></label>
+    <input type="text" id="guessIn" maxlength="4" autocomplete="off" spellcheck="false" inputmode="numeric">
+    <button class="btn" id="guessCheck">Check</button>
+    <button class="btn ghost" id="guessShow">Show the answer</button>
+    <span id="guessMsg" aria-live="polite"></span>
+  </div>
+  <div class="field" style="margin-top:12px"><span>Colour scheme</span>
+    <div class="schemes" id="schemeSeg">
+      <button data-s="confusion" title="Only people with normal vision can read it"><span class="ssw"><i id="ss_cf"></i><i id="ss_cb"></i></span><b>Hidden test</b><small>Normal vision only</small></button>
+      <button data-s="classic" title="Orange on olive: almost everyone can read it"><span class="ssw"><i style="background:#e0703a"></i><i style="background:#8fae5a"></i></span><b>Easy check</b><small>Everyone reads it</small></button>
+      <button data-s="transform" title="Normal vision reads one number, red–green deficiency another"><span class="ssw"><i style="background:#c9643a"></i><i style="background:#6f9a5a"></i><i style="background:#8f86b8"></i></span><b>Two numbers</b><small>Transformation plate</small></button>
+      <button data-s="classify" title="Each digit disappears for one red–green type"><span class="ssw"><i style="background:#c05a52"></i><i style="background:#b8505e"></i><i style="background:#8c8a6a"></i></span><b>Protan or deutan</b><small>Classification plate</small></button>
+      <button data-s="custom" title="Pick the number and background yourself"><span class="ssw"><i id="ss_mf"></i><i id="ss_mb"></i></span><b>My colours</b><small>Pick your own</small></button>
+    </div>
+  </div>
+  <p class="small" id="schemeDesc" style="margin:8px 0 0;max-width:900px"></p>
+  <div class="mycols" id="customColors" hidden>
+    <div class="colors"><label>Number<input type="color" id="figCol" value="#d4602e"></label><label>Background<input type="color" id="bgCol" value="#8aa64e"></label></div>
+    <div class="mypairs"><span class="small mute">Try a pair</span><span id="myPairs"></span></div>
+    <button class="btn ghost" id="myHide">Hide the number from this viewer</button>
+    <p class="myverdict" id="myVerdict" aria-live="polite"></p>
+  </div>
+  <div class="revealbar">
+    <details class="dotset"><summary>Dot settings</summary>
+      <div class="dotgrid">
+        <div class="field dotctl"><span>Dot size <output id="o_size"></output></span><input type="range" class="r" id="dotSize" min="3" max="16" step="0.5" value="8"></div>
+        <div class="field dotctl"><span>Size variety <output id="o_variety"></output></span><input type="range" class="r" id="dotVariety" min="0" max="1" step="0.05" value="0.6"></div>
+        <div class="field dotctl"><span>Gap between dots <output id="o_gap"></output></span><input type="range" class="r" id="dotGap" min="0.5" max="6" step="0.25" value="1.8"></div>
+        <div class="field dotctl"><span>Lightness jitter <output id="o_jitter"></output></span><input type="range" class="r" id="jitter" min="0" max="0.6" step="0.02" value="0.28"></div>
+        <div class="field dotctl"><span>Hue jitter <output id="o_hue"></output></span><input type="range" class="r" id="hueJitter" min="0" max="40" step="1" value="0"></div>
+        <div class="field dotctl"><span>Saturation jitter <output id="o_sat"></output></span><input type="range" class="r" id="satJitter" min="0" max="0.8" step="0.05" value="0"></div>
+      </div>
+      <p class="small mute" id="dotHint" style="margin:6px 0 8px"></p>
+      <button class="btn ghost" id="dotReset">Reset dots</button>
+    </details>
+    <span class="small mute rb-txt">Compare the top row, then tap the plates below to see them through the viewer’s eyes.</span>
+    <button class="btn ghost" id="reseed">New dot pattern</button>
+    <button class="btn ghost" id="revealAll">Reveal all</button>
+    <button class="btn ghost" id="hideAll">Hide again</button>
+  </div>
+  <div class="plates" id="plateGrid">
+    <div class="prow"><b>Normal vision</b><span class="small mute">what a person with typical colour vision sees</span></div>
+    <figure><canvas width="512" height="512" id="pc0"></canvas><figcaption><span>Original plate</span><b id="pd0"></b></figcaption></figure>
+    <figure data-top="4"><canvas width="512" height="512" id="pc4"></canvas><figcaption><span>Daltonize formula</span><b id="pd4"></b></figcaption></figure>
+    <figure data-top="5"><canvas width="512" height="512" id="pc5"></canvas><div class="ovl" id="aeOvl"></div><figcaption><span>Autoencoder</span><b id="pd5"></b></figcaption></figure>
+    <div class="prow"><b class="simName">Simulated</b><span class="small mute">the same three plates as the colour-blind viewer sees them</span></div>
+    <figure class="hid" data-r="1"><canvas width="512" height="512" id="pc1"></canvas><button class="cover" aria-label="Reveal: original, simulated"><span class="q">?</span><b>Tap to reveal</b><small>The original, as a viewer with <span class="typeName">deuteranopia</span> sees it</small></button><figcaption><span>Original plate</span><b id="pd1"></b></figcaption></figure>
+    <figure class="hid" data-r="2"><canvas width="512" height="512" id="pc2"></canvas><button class="cover" aria-label="Reveal: formula, simulated"><span class="q">?</span><b>Tap to reveal</b><small>The formula version, as they see it</small></button><figcaption><span>Daltonize formula</span><b id="pd2"></b></figcaption></figure>
+    <figure class="hid" data-r="3"><canvas width="512" height="512" id="pc3"></canvas><div class="ovl" id="aeOvl2"></div><button class="cover" aria-label="Reveal: autoencoder, simulated"><span class="q">?</span><b>Tap to reveal</b><small>The autoencoder version, as they see it</small></button><figcaption><span>Autoencoder</span><b id="pd3"></b></figcaption></figure>
+  </div>
+  <p class="small mute" style="margin-top:6px">Everything runs in your browser, the autoencoder included; nothing is uploaded.</p>
+
+  <div class="qtest" id="qtest">
+    <button class="qt-want" id="qtWant" type="button" aria-label="Want to test? Start the quick colour vision check"><span class="qw-plate" aria-hidden="true"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i></span><span class="qw-txt">Want to test?</span></button>
+    <h3>Quick colour vision check: which deficiency are you closest to?</h3>
+    <p class="caution" role="note"><span aria-hidden="true">⚠</span><span><b>This is not a medical result.</b> It is a preliminary screening game. Do not declare yourself colour blind, or rule it out, based on it. Screens, their colour settings and room light all change what you see. For an accurate result, consult an eye doctor (an optometrist or ophthalmologist), who can test you with calibrated plates and an anomaloscope.</span></p>
+    <p style="margin-bottom:6px">Thirteen plates, one tap each, in the order of the standard Ishihara screening test, plus blue–yellow plates.</p>
+    <details class="qt-how"><summary>How this test is built</summary>
+      <ul class="small">
+        <li><b>Demonstration plate:</b> everyone can read it.</li>
+        <li><b>Transformation plates:</b> normal vision reads one number, red–green deficiency another.</li>
+        <li><b>Vanishing plates:</b> the number disappears for red–green deficiency.</li>
+        <li><b>Classification plates:</b> one digit fades for protans, the other for deutans.</li>
+        <li><b>Blue–yellow plates:</b> coloured like the HRR test’s tritan plates, a blue-violet number on neutral grey dots, since Ishihara cannot detect tritan deficiency.</li>
+      </ul>
+      <p class="small mute">The plates are drawn fresh by this page with new numbers every time; they follow the standard design but are not the printed plates. Turn colour filters, Night Shift and True Tone off, sit straight in front of the screen and answer quickly.</p>
+    </details>
+    <div id="qtBody"></div>
+  </div>
+</div></section>
+
+<!-- ======================================================== TRY THE MODEL -->
+<section class="band alt" id="try"><div class="wrap">
+  <p class="eyebrow"><span>04</span>Try it</p>
+  <h2>Run the trained autoencoder on any image</h2>
+  <p>This is the network from <code>best_model_&lt;type&gt;.pth</code>, exported to ONNX and executed by ONNX Runtime in WebAssembly. Your image never leaves this page. The first run downloads the model (27 MB per deficiency).</p>
+  <div class="herogrid" style="margin-top:16px">
+    <div>
+      <div class="cmp" id="tryCmp"></div>
+      <p class="status" id="tryStatus" aria-live="polite">Pick a photo or drop your own, then run the model.</p>
+      <div class="prog" id="tryProg" hidden><i></i></div>
+    </div>
+    <div class="ctl">
+      <div class="drop" id="drop">
+        <b>Your image</b>
+        <label class="btn ghost" style="display:inline-flex;align-items:center"><input type="file" id="tryFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">Choose a file</label>
+        <span class="small mute">or drop one here. Any size or format your browser can open.</span>
+      </div>
+      <div class="field"><span>Or a sample</span><div class="thumbs" id="trySamples"></div></div>
+      <div class="field"><span>Deficiency</span><div class="seg" data-ctl="type"></div></div>
+      <div class="field"><span>How to run it</span><div class="seg" id="tryMode"><button data-m="colorfit">Colour-fit (fast, full size)</button><button data-m="full">Fully convolutional (up to 768 px)</button></div></div>
+      <div class="field"><span>Look at both sides as</span><div class="seg" id="tryView"><button data-v="normal">Normal vision</button><button data-v="sim" class="simName">Simulated</button></div></div>
+      <button class="btn" id="tryRun">Run the autoencoder</button>
+      <p class="small mute" style="margin:0">Colour-fit runs the network at 256 px, measures the colour mapping it applied, and applies that mapping to every pixel of your full-size image. Right-click or long-press the result to save it.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ======================================================== HIGH-RES TEST -->
+<section class="band" id="hires"><div class="wrap">
+  <p class="eyebrow"><span>05</span>High resolution</p>
+  <h2>On 2400-pixel photos the network matches the formula better than on its own test set</h2>
+  <p>Twelve modern photographs, 2400 pixels wide, were daltonized with the formula at full resolution as the reference. The network was then run four ways. Run fully convolutionally at native size, it averaged 32.1–32.9 dB for protanopia and deuteranopia, against 28.4–29.5 dB on the 256-pixel test set. High-resolution images are smoother at the scale the network sees, so its colour mapping dominates. Shrinking to 256 and back, the obvious shortcut, loses most of the detail.</p>
+  <div class="legend" id="hiLegend"></div>
+  <div class="two" style="margin-top:6px">
+    <div><h3>PSNR to the formula (dB), mean of 12 photos</h3><div class="fig" id="hiPsnr" style="min-height:230px"><svg></svg></div></div>
+    <div><h3>SSIM to the formula, mean of 12 photos</h3><div class="fig" id="hiSsim" style="min-height:230px"><svg></svg></div></div>
+  </div>
+  <div class="scroll" style="margin-top:18px"><table id="hiTable"></table></div>
+  <p class="small mute" id="hiNote"></p>
+
+  <h3 style="margin-top:34px">Inspect the detail: click the overview to move the magnified crop</h3>
+  <div class="toolbar"><div class="field"><span>Deficiency</span><div class="seg" data-ctl="type"></div></div></div>
+  <div class="crops" id="crops">
+    <figure><div class="ov" id="cropOv"><img id="cropImg" alt="Overview of the selected photo"><i id="cropBox"></i></div><figcaption id="cropName"></figcaption></figure>
+    <figure><div class="cp" id="cp0"></div><figcaption>Daltonize formula (reference)</figcaption></figure>
+    <figure><div class="cp" id="cp1"></div><figcaption>Autoencoder, fully convolutional</figcaption></figure>
+    <figure><div class="cp" id="cp2"></div><figcaption>Autoencoder, colour-fit</figcaption></figure>
+  </div>
+  <p class="small mute" id="credits"></p>
+</div></section>
+
+<!-- ======================================================== HARD CASES -->
+<section class="band" id="shades"><div class="wrap">
+  <p class="eyebrow"><span>06</span>Hard cases</p>
+  <h2>Hard cases: photos made of the very shades a dichromat merges</h2>
+  <div class="two" style="margin-top:10px">
+    <p>Everyday photos mix many colours, so a colour-blind viewer usually has other clues: brightness, texture, context. These twelve photos take those clues away. Six are built from reds and greens of similar lightness, the colours protanopes and deuteranopes confuse: tomatoes on the vine, red and green peppers, chilli peppers, a maple turning, ripening berries and winterberry holly. Six are built from blues, violets, greens and yellows, the colours tritanopes confuse: pansies, an iris, a macaw, hydrangeas, blueberries and a peacock feather.</p>
+    <p>Each photo was chosen automatically from several hundred freely licensed Wikimedia Commons images by how much colour the target viewer loses, then checked by eye. All are 2400 pixels wide. The map on the right shows <b>where</b> the viewer loses colour, and where the selected correction changes what they see. A good correction puts its changes where the loss is.</p>
+  </div>
+  <div class="toolbar">
+    <div class="field"><span>Photo set</span><div class="seg" id="shadeSet"><button data-s="redgreen">Red–green shades (protanopia, deuteranopia)</button><button data-s="blueyellow">Blue–yellow shades (tritanopia)</button></div></div>
+    <div class="field"><span>Deficiency</span><div class="seg" data-ctl="type"></div></div>
+  </div>
+  <div class="toolbar" style="margin-top:0">
+    <div class="field"><span>Right side of the slider</span><div class="seg" id="shadeMeth"><button data-m="dal">Daltonize formula</button><button data-m="ae">Autoencoder</button><button data-m="enchroma">EnChroma</button><button data-m="vino">VINO</button></div></div>
+    <div class="field"><span>Look at both sides as</span><div class="seg" id="shadeView"><button data-v="normal">Normal vision</button><button data-v="sim" class="simName">Simulated</button></div></div>
+  </div>
+  <div class="thumbs compact" id="thumbsS"></div>
+  <div class="shadegrid">
+    <div><div class="cmp" id="shadeCmp"></div><p class="small mute" id="shadeCap" style="margin-top:8px"></p>
+      <h3 style="margin-top:16px">Scores for this photo</h3>
+      <div class="scroll"><table id="shadeTbl"></table></div>
+      <p class="small mute">↓ lower is better, ↑ higher is better. Each result is compared with the original as this viewer sees it.</p></div>
+    <div>
+      <div class="maps2">
+        <figure><canvas id="lossMap"></canvas><figcaption>Colour lost by this viewer</figcaption></figure>
+        <figure><canvas id="gainMap"></canvas><figcaption id="gainCap">Change the correction delivers</figcaption></figure>
+      </div>
+      <p class="small mute" style="margin-top:6px">Brighter means a larger perceived difference (OKLab ΔE): on the left between the original and how this viewer sees it, on the right between how they see the original and how they see the corrected photo.</p>
+      <p id="lossTxt" class="small"></p>
+    </div>
+  </div>
+  <h3 style="margin-top:34px" id="shadeSumTitle"></h3>
+  <div class="scroll"><table id="shadeSum"></table></div>
+  <p class="small mute" id="shadeFinding"></p>
+</div></section>
+
+<!-- ======================================================== GLASSES -->
+<section class="band alt" id="glasses"><div class="wrap">
+  <p class="eyebrow"><span>07</span>Versus glasses</p>
+  <h2>The same photos through simulated EnChroma and VINO glasses</h2>
+  <div class="two">
+    <div>
+      <p>Colour-correcting glasses work on light before it reaches the eye. Their lenses absorb narrow bands of the spectrum, mostly where the red-sensitive and green-sensitive cones overlap, so those two cone signals differ more. They cannot add information the eye cannot receive; they can only change the balance of what gets through.</p>
+      <p>Each lens is simulated from its measured transmittance curve, exactly as in <code>glassEffectFinal.ipynb</code>. The curve is integrated under daylight (D65), turned into gains for the L, M and S cones, and applied to the photo: <span id="gainText"></span>. The model does not include the eye's adaptation to a tinted lens, so the tint looks stronger here than it does to a wearer, especially for VINO.</p>
+    </div>
+    <div>
+      <div class="legend"><span><i style="border-color:var(--gl)"></i>EnChroma CX1</span><span><i style="border-color:var(--gl);border-top-style:dashed"></i>VINO</span></div>
+      <div class="fig" id="specFig" style="min-height:300px" role="img" aria-label="Spectral transmittance of the two glasses from 380 to 700 nanometres"><svg></svg></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:26px">
+    <div class="field"><span>Deficiency</span><div class="seg" data-ctl="type"></div></div>
+    <div class="field"><span>Look at every panel as</span><div class="seg" id="gViewSeg"><button data-v="normal">Normal vision</button><button data-v="sim" class="simName">Simulated</button></div></div>
+  </div>
+  <div class="field"><span>Photo</span><div class="thumbs compact" id="thumbsG"></div></div>
+  <div class="five" id="five"></div>
+
+  <h3 style="margin-top:36px">Scored with the paper's CVD metrics on the 12 high-resolution photos</h3>
+  <p class="small mute">Each result is passed through the dichromat simulation and compared with the simulated original. Mean of 12 photos, computed on 1200-px-wide copies by <code>toolkit/hires_glasses_eval.py</code> with the metric definitions from the evaluation notebooks. Best in each row in bold.</p>
+  <div class="scroll"><table id="gTable"></table></div>
+  <div class="notes" style="margin-top:18px">
+    <div><h3>How to read it</h3><p><b>ΔE</b> and <b>SSIM</b> measure how close the corrected picture stays to what the viewer already saw, so a method that changes little scores well. <b>CCI</b> measures how much variation is left on the viewer's confusion line (lower is better). <b>Contrast</b>, <b>colour variance</b> and <b>distinct colours</b> reward a picture the viewer can tell more apart.</p></div>
+    <div><h3>What it shows</h3><p id="gFinding"></p></div>
+    <div><h3>Against the paper</h3><p>The paper's evaluation, on 100 test images at 256 px, found the autoencoder ahead of both lenses on its effectiveness score. On these high-resolution photos the result is mixed. Distinct colours are low for every method, because high-resolution photos have smooth colour gradients that DBSCAN merges into few clusters.</p></div>
+  </div>
+</div></section>
+
+<!-- ======================================================== NETWORK -->
+<section class="band" id="network"><div class="wrap">
+  <p class="eyebrow"><span>08</span>Inside the network</p>
+  <h2>Inside the network: how a convolutional neural network learns to daltonize</h2>
+  <p class="lede">The formula is written by hand. The network is not: it starts with 5 million random numbers and adjusts them, example by example, until its output matches the formula's. This section shows what kind of learning that is and what the trained network computes inside.</p>
+
+  <h3 style="margin-top:26px">What kind of learning is this?</h3>
+  <div class="learn" id="learn"></div>
+
+  <h3 style="margin-top:40px">Click any block to see what it computes</h3>
+  <p class="small mute">These are real activations of the trained deuteranopia network, run on a 512-pixel-wide copy of the photo. Each grey tile is one channel (one learned detector): white where it responds strongly, black where it does not. The eight most varied channels of each block are shown.</p>
+  <div class="toolbar">
+    <div class="field"><span>Photo</span><div class="thumbs small4" id="thumbsN"></div></div>
+  </div>
+  <div class="fig" id="arch" style="min-height:300px" role="group" aria-label="Encoder-decoder diagram; each block is a button"><svg></svg></div>
+  <div class="layerview">
+    <div>
+      <div class="field"><span>Skip connections</span><div class="seg" id="skipSeg"><button data-s="on">On (the trained network)</button><button data-s="off">Removed</button></div></div>
+      <div class="iotrio">
+        <figure><img id="nIn" alt="Network input"><figcaption>Input</figcaption></figure>
+        <figure><img id="nOut" alt="Network output"><figcaption id="nOutCap">Output</figcaption></figure>
+        <figure><img id="nTgt" alt="Formula target"><figcaption>Target: the formula</figcaption></figure>
+      </div>
+      <p class="small mute" id="skipNote"></p>
+    </div>
+    <div>
+      <h3 id="layerTitle"></h3>
+      <p class="small" id="layerFacts"></p>
+      <img id="layerImg" class="maps" alt="Feature maps of the selected block">
+      <p id="layerText"></p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:40px">The first layer's 32 learned filters, applied live</h3>
+  <p class="small mute">Every block starts with filters like these: 3×3 pixel stencils that weigh the red, green and blue values around each pixel and add them up. The swatches show each trained filter's weights as colour (grey is zero; a colour means the filter looks for that colour). Pick one to run it over the photo in your browser, with the trained BatchNorm and ReLU, exactly as the network's first layer does.</p>
+  <div class="kernels" id="kernels"></div>
+  <div class="scan">
+    <figure><canvas id="scanIn" width="512" height="352"></canvas><figcaption>Input, with the 3×3 window</figcaption></figure>
+    <figure><canvas id="scanOut" width="256" height="176"></canvas><figcaption id="scanCap">Filter response (half size: stride 2)</figcaption></figure>
+  </div>
+  <div class="toolbar"><button class="btn ghost" id="scanPlay">Watch the filter slide across the image</button><span class="small mute" id="kInfo"></span></div>
+
+  <h3 style="margin-top:40px">Watch learning happen</h3>
+  <p class="small mute">A model with 12 weights instead of 5 million, learning the same task the same way. It starts from random weights, predicts a colour for 3,000 pixels of the photo, measures the error against the formula, and nudges every weight downhill along the error's gradient with the Adam optimiser. The real network does the same with a perceptual loss (1 − MS-SSIM), about 1,850 times per epoch (29,670 photos in batches of 16).</p>
+  <div class="mini">
+    <figure><canvas id="miniOut" width="256" height="176"></canvas><figcaption>Prediction</figcaption></figure>
+    <figure><canvas id="miniTgt" width="256" height="176"></canvas><figcaption>Target (formula)</figcaption></figure>
+    <div><div class="fig" id="miniFig" style="min-height:176px"><svg></svg></div><p class="small" id="miniStat" style="margin:6px 0 0"></p></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn" id="miniGo">Train</button><button class="btn ghost" id="miniReset">Start again from random weights</button>
+    <div class="field" style="width:min(100%,240px)"><span>Learning rate</span><input type="range" class="r" id="miniLr" min="-3" max="0" step="0.25" value="-1" aria-label="Learning rate, log scale"></div>
+  </div>
+  <p class="small mute">This tiny model can only learn a colour matrix, which is almost all the formula is: daltonization is a 3×3 matrix in linear RGB plus clipping. The full network learns the same mapping from pixels with no colour-space knowledge given to it. It also learns from each pixel's surroundings, which a matrix cannot.</p>
+</div></section>
+
+<!-- ======================================================== TRAINING -->
+<section class="band alt" id="training"><div class="wrap">
+  <p class="eyebrow"><span>09</span>Training</p>
+  <h2>All three models converged in <span class="num">26–32</span> epochs before early stopping</h2>
+  <p>The training data were 29,670 photos from a subset of the MIT Places scene dataset (205 scene categories), each paired with its daltonized version, plus 2,967 for validation and 2,967 for testing. Each epoch took about 18.5 minutes on a 4 GB GTX 1650 Ti, so the three runs took roughly 26 hours together. Validation runs below training loss because training loss is averaged while the weights are still improving, and BatchNorm uses running statistics at evaluation.</p>
+  <div class="toolbar">
+    <div class="field"><span>Deficiency</span><div class="seg" data-ctl="type"></div></div>
+    <div class="field"><span>Metric</span><div class="seg" id="metricSeg"><button data-k="loss">1 − MS-SSIM loss</button><button data-k="psnr">PSNR (dB)</button><button data-k="lpips">LPIPS</button></div></div>
+  </div>
+  <div class="legend"><span><i style="border-color:var(--ae)"></i>Validation</span><span><i style="border-color:var(--mute);border-top-style:dashed"></i>Training</span><span id="trainNote"></span></div>
+  <div class="fig" id="trainFig"><svg></svg><div class="tip" id="trainTip"></div></div>
+  <h3 style="margin-top:34px">On held-out images the network matches its target closely, best for deuteranopia</h3>
+  <p class="small mute">Scores compare the network's output with the daltonized image for the same held-out photo (2,967 per type, at the 256-px training size), averaged over 186 batches of 16 on the GTX 1650 Ti. These describe the current model; they will be replaced when it is retrained on high-resolution data.</p>
+  <div class="scroll"><table class="stack" id="testTable"></table></div>
+</div></section>
+
+<!-- ======================================================== DAILY TRAINING -->
+<section class="band" id="daily"><div class="wrap">
+  <p class="eyebrow"><span>10</span>Daily training</p>
+  <h2>The model keeps learning: new images every day, promoted only when it gets better</h2>
+  <p><code>toolkit/continual_train.py</code> turns the trained models into ones that improve over time. Drop images of any size into an inbox folder and schedule the script once a day. Your original <code>best_model_*.pth</code> files are never overwritten; each improvement becomes a new version.</p>
+  <div class="loop">
+    <div><h3>Inbox</h3><p>New images, any size. On the first run a fixed holdout set is set aside and never trained on.</p></div>
+    <div><h3>Fine-tune</h3><p>Batches mix new images with a replay sample of older ones, so the model does not forget. Targets come from the formula on the fly, as whole images or random crops.</p></div>
+    <div><h3>Score</h3><p>The candidate is scored on the holdout set: 1 − MS-SSIM at 256 px and PSNR at full resolution.</p></div>
+    <div><h3>Promote or keep</h3><p>It replaces <code>current.pth</code> only if it is no worse. It can also be re-exported to ONNX for this page.</p></div>
+    <div><h3>Replay pool</h3><p>New images join a capped pool (reservoir sampling) for future rounds. Every round is logged to <code>history.jsonl</code>.</p></div>
+  </div>
+  <div class="two" style="margin-top:30px">
+    <div>
+      <h3>Demonstration: two daily rounds on 48 new photos</h3>
+      <p class="small mute">Run on an Apple M5 GPU, 300 steps per deficiency per round, 21 then 24 new photos with 3 held out. Each round took under 30 seconds per model. A candidate is promoted only if its holdout loss does not rise and its PSNR does not fall, so on day 1 protanopia was kept despite higher PSNR, and on day 2 deuteranopia was kept despite lower loss.</p>
+      <div class="scroll"><table id="histTable"></table></div>
+    </div>
+    <div>
+      <h3>On the 12 unseen high-res photos, every model improved</h3>
+      <p class="small mute">Fully convolutional PSNR to the formula, before daily training and after the two rounds. None of these photos were in the inbox.</p>
+      <div class="fig" id="dailyFig" style="min-height:220px"><svg></svg></div>
+    </div>
+  </div>
+  <div class="notes" style="margin-top:26px">
+    <div><h3>A lesson the gate caught</h3><p>The first version of the script fine-tuned BatchNorm layers too. Batches of eight photos pushed the layer statistics away from those learned on 29,670 images, and every candidate got worse. The promotion gate rejected all six. Freezing BatchNorm fixed it, and that is now the default.</p></div>
+    <div><h3>Schedule it</h3>
+<pre><code># macOS / Linux: every day at 03:00
+0 3 * * * cd "/path/to/Autoencoder Latest Approach" &amp;&amp; \
+  python toolkit/continual_train.py --root continual \
+  --export-onnx ../docs/models &gt;&gt; continual/log.txt 2&gt;&amp;1</code></pre>
+      <p class="small">Windows Task Scheduler, launchd and all options are in <code>toolkit/README.md</code>.</p></div>
+  </div>
+</div></section>
+
+<!-- ======================================================== NOTES -->
+<section class="band alt" id="notes"><div class="wrap">
+  <p class="eyebrow"><span>11</span>Notes</p>
+  <h2>What the numbers do and do not show</h2>
+  <div class="notes">
+    <div><h3>The network inherits its teacher</h3><p>Fidelity scores measure how faithfully the network reproduces the daltonize formula, not whether colour-blind viewers see better. Where the formula is weak, as for tritanopia, the network is weak too. The next step is a loss that scores the simulated view directly.</p></div>
+    <div><h3>Two families of metrics pull apart</h3><p>ΔE and SSIM against the simulated original reward staying close to what the viewer already sees. Contrast, variance and distinct colours reward change. A method can win one family only by losing the other, so no single number decides "better".</p></div>
+    <div><h3>Simulations, not people</h3><p>Every "as seen" view uses a model of dichromatic vision, and the glasses are modelled from transmittance curves rather than measured on wearers. The simulation also models complete dichromacy; most colour-blind people have the milder anomalous trichromacy.</p></div>
+    <div><h3>Small sets where noted</h3><p>The high-resolution tests use 12 photos and the daily-training demo a 3-photo holdout. Treat those figures as indicative.</p></div>
+    <div><h3>Trained small, run large</h3><p>The current models were trained on 256-pixel images and run fully convolutionally on large photos. Retraining on high-resolution data is planned. Every high-resolution figure on this page can be regenerated with the toolkit scripts once it is done.</p></div>
+    <div><h3>Next steps</h3><p>Train on high-resolution images. Train against what viewers can distinguish, not against the formula. Collect real viewer feedback as daily-training data. Validate with colour-blind participants on real tasks.</p></div>
+  </div>
+</div></section>
+
+<!-- ======================================================== CODE -->
+<section class="band" id="code"><div class="wrap">
+  <p class="eyebrow"><span>12</span>Code</p>
+  <h2>Reproducing and using the work</h2>
+  <div class="two" style="margin-top:12px">
+    <div>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>File</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>daltonize/daltonize.py</code></td><td>Simulation and daltonization; creates the training targets</td></tr>
+          <tr><td><code>Autoencoder_Modified_Trained_Model_PSNR_LPIPS_New.ipynb</code></td><td>Data pipeline, model, training, test metrics</td></tr>
+          <tr><td><code>evaluate_daltonization_vs_glassLast_*.ipynb</code></td><td>Autoencoder vs glasses on photos and plates</td></tr>
+          <tr><td><code>toolkit/daltonize_any.py</code></td><td>Daltonize any image or folder with the trained model</td></tr>
+          <tr><td><code>toolkit/continual_train.py</code></td><td>Daily fine-tuning with replay, holdout gate and versioning</td></tr>
+          <tr><td><code>toolkit/hires_eval.py</code></td><td>The high-resolution test on this page</td></tr>
+          <tr><td><code>toolkit/glasses.py</code></td><td>Simulated EnChroma CX1 and VINO lenses, as in the paper</td></tr>
+          <tr><td><code>toolkit/hires_glasses_eval.py</code></td><td>Autoencoder vs glasses on the high-resolution photos</td></tr>
+          <tr><td><code>toolkit/visualize_network.py</code></td><td>Feature maps, first-layer filters and the skip ablation shown above</td></tr>
+          <tr><td><code>toolkit/export_onnx.py</code></td><td>Exports models for browsers and other runtimes</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+<pre><code># daltonize any image or folder (any size)
+python toolkit/daltonize_any.py photos/ --type all --simulate
+
+# keep learning from new images in continual/inbox
+python toolkit/continual_train.py --root continual
+
+# rebuild this site's data
+python3 docs/_build_site.py</code></pre>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="footcta"><div><b>Read the full research report</b><div class="small">Methods, experiments and results, as a PDF on GitHub (13 MB). It opens in a new tab with a download button.</div></div><div class="herocta" style="margin:0"><a class="btn" href="https://github.com/TaneemAhmed2013102/Daltonization/blob/main/Research_Documentation.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Open the report (PDF)</a><a class="btn ghost" href="https://github.com/TaneemAhmed2013102/Daltonization" target="_blank" rel="noopener">GitHub repository</a></div></div><p class="fnote">Research by Taneem Ahmed, MSc. in Data Science, Technische Universität Dortmund, BSc. in Computer Science and Engineering, North South University, 2025. Daltonization code adapted from <a href="https://github.com/joergdietrich/daltonize">joergdietrich/daltonize</a> by Jörg Dietrich. High-resolution test photos from Unsplash. In-browser inference by ONNX Runtime Web (MIT). Every chart is drawn from the notebook logs, CSV files and toolkit results in the repository.</p><div class="footbar" id="contact"><p class="copy">© 2025–2026 Taneem Ahmed. All rights reserved.</p><nav class="socials" aria-label="Contact"><a class="sicon s-in" href="https://www.linkedin.com/in/taneem-ahmed-248149215/" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-tip="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.12 1.43-2.12 2.9V21h-4z"/></svg></a><a class="sicon s-mail" href="mailto:ahmedtaneem.de@gmail.com" target="_blank" rel="noopener" aria-label="Email ahmedtaneem.de@gmail.com" data-tip="ahmedtaneem.de@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sicon s-uni" href="mailto:taneem.ahmed@tu-dortmund.de" target="_blank" rel="noopener" aria-label="Email taneem.ahmed@tu-dortmund.de" data-tip="taneem.ahmed@tu-dortmund.de"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4L2 9l10 5 10-5-10-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11v5c2 2 10 2 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></nav></div></div></footer>
+<button class="totop" id="toTop" type="button" aria-label="Back to the top"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="prog" cx="24" cy="24" r="21"/></svg><svg class="arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tt">Top</span></button>
+
+<script src="data.js"></script>
+<script src="ort/ort.wasm.min.js"></script>
+<!-- page logic: core helpers first, then one file per section, then start-up -->
+<script src="js/core/util.js"></script>
+<script src="js/core/colour.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/compare-slider.js"></script>
+<script src="js/core/model.js"></script>
+<script src="js/sections/hero.js"></script>
+<script src="js/sections/basics.js"></script>
+<script src="js/sections/how-it-works.js"></script>
+<script src="js/sections/ishihara-lab.js"></script>
+<script src="js/sections/colour-check.js"></script>
+<script src="js/sections/try-it.js"></script>
+<script src="js/sections/high-res.js"></script>
+<script src="js/sections/network.js"></script>
+<script src="js/sections/training.js"></script>
+<script src="js/sections/glasses.js"></script>
+<script src="js/sections/daily.js"></script>
+<script src="js/sections/hard-cases.js"></script>
+<script src="js/ui/nav.js"></script>
+<script src="js/ui/theme.js"></script>
+<script src="js/ui/back-to-top.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
