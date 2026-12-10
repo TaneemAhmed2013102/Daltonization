@@ -6,8 +6,15 @@ About 1 in 12 men and 1 in 200 women have a colour vision deficiency (CVD). For 
 
 This project trains a convolutional autoencoder to perform that transformation for protanopia, deuteranopia and tritanopia. It then compares the result with two commercial colour-correcting glasses. The trained network daltonizes a 2400-pixel photo in about 0.2 s on a laptop GPU, runs in the browser through ONNX Runtime Web, and can keep learning from new images every day.
 
+The first model is Daltonization, which simulates the perception of color by different kinds of CVD and hence can create image transformations that specifically cater to one’s eye problems. Secondly, our proposed CNN-based Autoencoder model, trains on various images taken under normal vision color conditions and daltonized color vision deficiency (CVD) conditions. Therefore, the aim is to create an autoencoder that will convert any image into a better-colored one that is visible to individuals suffering from CVDs. The triumph of this task is determined by how well it performs in terms of two criteria.
+
+Quantitative measurements allow for an analysis of the degree to which the latest picture reproduces original images through performance metric like SSIM (Structural Similarity Index Measure), MS-SSIM (Multi Scale SSIM), PSNR (Peak Signal-to-Noise Ratio) and LPIPS (Learned Perceptual Image Patch Similarity).
+
+I further validated our approach through comprehensive comparison with traditional glass-based correction methods, demonstrating significant improvements in color distinguishability (22.9% increase in distinct colors against vino) and reduction in color confusion (29% improvement in CCI against enchroma-cx1) while maintaining real-time processing capabilities. User testing and feedback obtained from people suffering from CVD constitute quality appraisals for verifying the acceptability of changes made to their visual perception
+
+
 📄 **[Research report (PDF)](Research_Documentation.pdf)**: methods, experiments and results in full.
-🌐 **[Interactive site](docs/)**: try the model, build Ishihara-style plates, take a quick colour vision check, and look inside the network.
+🌐 **[Interactive site](https://taneemahmed2013102.github.io/Daltonization/)**: try the model, build Ishihara-style plates, take a quick colour vision check, and look inside the network.
 
 > **Research title:** *Autoencoder-Based Enhancement of Daltonized Images for Colour Vision Deficiency (CVD): A Comparative Study with Glass-Based Correction.*
 
